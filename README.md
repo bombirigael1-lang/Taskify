@@ -30,7 +30,7 @@
 ## Architecture du projet
 
 ```text
-MyTasks/
+Taskify/
 ├── frontend/
 │   ├── index.html              # Application principale (Dashboard, Tâches, Calendrier, Catégories, Paramètres)
 │   ├── login.html              # Page de connexion
