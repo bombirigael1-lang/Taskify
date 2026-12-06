@@ -1,0 +1,1081 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MyTasks — Gestion professionnelle des tâches</title>
+  <link rel="icon" type="image/svg+xml" href="assets/logo.svg" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/landing.css" />
+  <link rel="stylesheet" href="css/dashboard.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+  <script>
+    if (localStorage.getItem("mytasks_access_token") || sessionStorage.getItem("mytasks_access_token")) {
+      document.documentElement.classList.add("has-session-pending");
+    }
+  </script>
+</head>
+<body data-page="app">
+  <!-- Public Landing View (shown first to visitors) -->
+  <div id="landing-view" class="landing-page">
+    <header class="landing-nav">
+      <div class="landing-container landing-nav-inner">
+        <a href="index.html" class="brand-link">
+          <img src="assets/logo.svg" alt="Logo MyTasks" width="32" height="32" />
+          <span>MyTasks</span>
+        </a>
+
+        <nav class="landing-links" aria-label="Navigation d'accueil">
+          <a href="#preview" class="landing-link">Aperçu</a>
+          <a href="#features" class="landing-link">Fonctionnalités</a>
+          <a href="#security" class="landing-link">Sécurité</a>
+        </nav>
+
+        <div class="landing-nav-actions">
+          <a href="login.html" class="btn btn-ghost btn-sm">Se connecter</a>
+          <a href="register.html" class="btn btn-primary btn-sm">Commencer</a>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="landing-hero">
+        <div class="landing-container">
+          <div class="hero-eyebrow">
+            <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="m9 11 3 3L22 4" />
+              <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" />
+            </svg>
+            <span>Gestion de tâches conçue pour la concentration</span>
+          </div>
+
+          <h1 class="hero-title">
+            Pilotez vos projets et vos échéances avec <span class="hero-title-accent">une clarté absolue.</span>
+          </h1>
+
+          <p class="hero-subtitle">
+            MyTasks réunit tableau de bord en temps réel, priorisation nette, catégories personnalisées et calendrier mensuel dans une interface sombre épurée et rapide.
+          </p>
+
+          <div class="hero-ctas">
+            <a href="register.html" class="btn btn-primary btn-lg">
+              <span>Créer un compte gratuit</span>
+              <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m9 18 6-6-6-6" />
+              </svg>
+            </a>
+            <a href="login.html" class="btn btn-secondary btn-lg">
+              <span>J'ai déjà un compte</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section id="preview" class="preview-section">
+        <div class="landing-container">
+          <div class="preview-frame">
+            <div class="preview-topbar">
+              <div class="preview-window-dots" aria-hidden="true">
+                <span class="preview-dot"></span>
+                <span class="preview-dot"></span>
+                <span class="preview-dot"></span>
+              </div>
+
+              <div class="preview-tabs" role="tablist" aria-label="Aperçu interactif de MyTasks">
+                <button type="button" class="preview-tab active" role="tab" aria-selected="true" data-preview-tab="dashboard">
+                  <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true">
+                    <rect width="7" height="9" x="3" y="3" rx="1" />
+                    <rect width="7" height="5" x="14" y="3" rx="1" />
+                    <rect width="7" height="9" x="14" y="12" rx="1" />
+                    <rect width="7" height="5" x="3" y="16" rx="1" />
+                  </svg>
+                  <span>Tableau de bord</span>
+                </button>
+                <button type="button" class="preview-tab" role="tab" aria-selected="false" data-preview-tab="tasks">
+                  <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="m9 11 3 3L22 4" />
+                    <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" />
+                  </svg>
+                  <span>Mes tâches</span>
+                </button>
+                <button type="button" class="preview-tab" role="tab" aria-selected="false" data-preview-tab="calendar">
+                  <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M8 2v4" />
+                    <path d="M16 2v4" />
+                    <rect width="18" height="18" x="3" y="4" rx="2" />
+                    <path d="M3 10h18" />
+                  </svg>
+                  <span>Calendrier</span>
+                </button>
+              </div>
+
+              <a href="register.html" class="btn btn-primary btn-sm">Essayer maintenant</a>
+            </div>
+
+            <div class="preview-body">
+              <div id="preview-pane-dashboard" class="preview-pane">
+                <div class="preview-stats-row">
+                  <div class="preview-stat-box">
+                    <div class="preview-stat-label">Total des tâches</div>
+                    <div class="preview-stat-num">14</div>
+                  </div>
+                  <div class="preview-stat-box">
+                    <div class="preview-stat-label">Terminées</div>
+                    <div class="preview-stat-num" style="color:var(--color-success)">9</div>
+                  </div>
+                  <div class="preview-stat-box">
+                    <div class="preview-stat-label">En cours</div>
+                    <div class="preview-stat-num" style="color:var(--color-warning)">5</div>
+                  </div>
+                  <div class="preview-stat-box">
+                    <div class="preview-stat-label">Progression</div>
+                    <div class="preview-stat-num" style="color:var(--accent-secondary)">64 %</div>
+                  </div>
+                </div>
+                <div class="progress-track">
+                  <div class="progress-fill" style="width:64%"></div>
+                </div>
+                <div class="mini-list">
+                  <div class="mini-item">
+                    <div class="mini-item-main">
+                      <div class="mini-item-title">Envoyer le devis et le planning au client</div>
+                      <div class="mini-item-sub">Travail — Échéance : 10 déc. 2026</div>
+                    </div>
+                    <span class="badge badge-priority-high">Haute</span>
+                  </div>
+                  <div class="mini-item">
+                    <div class="mini-item-main">
+                      <div class="mini-item-title">Préparer la réunion d'équipe du vendredi</div>
+                      <div class="mini-item-sub">Projets — Échéance : 12 déc. 2026</div>
+                    </div>
+                    <span class="badge badge-priority-medium">Moyenne</span>
+                  </div>
+                </div>
+              </div>
+
+              <div id="preview-pane-tasks" class="preview-pane hidden">
+                <div class="task-list">
+                  <div class="task-item is-completed">
+                    <span class="task-check-btn checked" aria-hidden="true">
+                      <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5" /></svg>
+                    </span>
+                    <div class="task-body">
+                      <div class="task-top-row">
+                        <span class="task-title">Valider le budget marketing du trimestre</span>
+                        <span class="badge badge-priority-medium">Moyenne</span>
+                      </div>
+                      <div class="task-meta">
+                        <span class="badge badge-category">Terminée</span>
+                        <span class="badge badge-category"><span class="badge-dot" style="background-color:#818CF8"></span>Projets</span>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="task-item">
+                    <span class="task-check-btn" aria-hidden="true"></span>
+                    <div class="task-body">
+                      <div class="task-top-row">
+                        <span class="task-title">Finaliser la présentation commerciale pour le client</span>
+                        <span class="badge badge-priority-high">Haute</span>
+                      </div>
+                      <div class="task-meta">
+                        <span class="badge badge-category">En cours</span>
+                        <span class="badge badge-category"><span class="badge-dot" style="background-color:#22C55E"></span>Travail</span>
+                        <span class="badge badge-due">14 déc. 2026</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div id="preview-pane-calendar" class="preview-pane hidden">
+                <div class="calendar-weekdays">
+                  <div class="calendar-weekday">Lun</div>
+                  <div class="calendar-weekday">Mar</div>
+                  <div class="calendar-weekday">Mer</div>
+                  <div class="calendar-weekday">Jeu</div>
+                  <div class="calendar-weekday">Ven</div>
+                  <div class="calendar-weekday">Sam</div>
+                  <div class="calendar-weekday">Dim</div>
+                </div>
+                <div class="calendar-grid">
+                  <div class="calendar-day"><div class="calendar-day-num"><span>7</span></div></div>
+                  <div class="calendar-day is-today">
+                    <div class="calendar-day-num"><span>8</span></div>
+                    <div class="calendar-day-tasks">
+                      <span class="calendar-task-pill">Point client</span>
+                    </div>
+                  </div>
+                  <div class="calendar-day"><div class="calendar-day-num"><span>9</span></div></div>
+                  <div class="calendar-day">
+                    <div class="calendar-day-num"><span>10</span></div>
+                    <div class="calendar-day-tasks">
+                      <span class="calendar-task-pill">Devis final</span>
+                    </div>
+                  </div>
+                  <div class="calendar-day">
+                    <div class="calendar-day-num"><span>11</span></div>
+                    <div class="calendar-day-tasks">
+                      <span class="calendar-task-pill completed">Bilan semaine</span>
+                    </div>
+                  </div>
+                  <div class="calendar-day"><div class="calendar-day-num"><span>12</span></div></div>
+                  <div class="calendar-day"><div class="calendar-day-num"><span>13</span></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="features" class="landing-section">
+        <div class="landing-container">
+          <div class="section-heading-wrap">
+            <div class="section-kicker">Fonctionnalités clés</div>
+            <h2 class="section-heading">Tout ce qu'il faut pour avancer sereinement.</h2>
+            <p class="section-desc">Chaque écran va droit à l'essentiel pour vous faire gagner du temps au quotidien.</p>
+          </div>
+
+          <div class="features-grid">
+            <article class="feature-card">
+              <div class="feature-icon">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                  <rect width="7" height="9" x="3" y="3" rx="1" />
+                  <rect width="7" height="5" x="14" y="3" rx="1" />
+                  <rect width="7" height="9" x="14" y="12" rx="1" />
+                  <rect width="7" height="5" x="3" y="16" rx="1" />
+                </svg>
+              </div>
+              <h3 class="feature-title">Tableau de bord en temps réel</h3>
+              <p class="feature-desc">Suivez votre avancement global, vos tâches prioritaires et vos retards dès l'ouverture.</p>
+            </article>
+
+            <article class="feature-card">
+              <div class="feature-icon">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="m9 11 3 3L22 4" />
+                  <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" />
+                </svg>
+              </div>
+              <h3 class="feature-title">Gestion simple et complète</h3>
+              <p class="feature-desc">Ajoutez, modifiez, terminez ou réouvrez vos tâches avec notes, priorité et date limite.</p>
+            </article>
+
+            <article class="feature-card">
+              <div class="feature-icon">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z" />
+                </svg>
+              </div>
+              <h3 class="feature-title">Catégories sur mesure</h3>
+              <p class="feature-desc">Démarrez avec Personnel, Travail, Études et Projets, puis créez vos propres couleurs.</p>
+            </article>
+
+            <article class="feature-card">
+              <div class="feature-icon">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M8 2v4" />
+                  <path d="M16 2v4" />
+                  <rect width="18" height="18" x="3" y="4" rx="2" />
+                  <path d="M3 10h18" />
+                </svg>
+              </div>
+              <h3 class="feature-title">Vue calendrier mensuelle</h3>
+              <p class="feature-desc">Anticipez chaque échéance sur le mois, repérez les retards et planifiez d'un clic.</p>
+            </article>
+
+            <article class="feature-card">
+              <div class="feature-icon">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                  <line x1="21" x2="14" y1="4" y2="4" />
+                  <line x1="10" x2="3" y1="4" y2="4" />
+                  <line x1="21" x2="12" y1="12" y2="12" />
+                  <line x1="8" x2="3" y1="12" y2="12" />
+                  <line x1="21" x2="16" y1="20" y2="20" />
+                  <line x1="12" x2="3" y1="20" y2="20" />
+                  <line x1="14" x2="14" y1="2" y2="6" />
+                  <line x1="8" x2="8" y1="10" y2="14" />
+                  <line x1="16" x2="16" y1="18" y2="22" />
+                </svg>
+              </div>
+              <h3 class="feature-title">Recherche, filtres et tris</h3>
+              <p class="feature-desc">Retrouvez n'importe quelle tâche par titre, statut, priorité, catégorie ou date limite.</p>
+            </article>
+
+            <article class="feature-card">
+              <div class="feature-icon">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z" />
+                  <circle cx="12" cy="12" r="3" />
+                </svg>
+              </div>
+              <h3 class="feature-title">Espace personnalisable</h3>
+              <p class="feature-desc">Adaptez votre profil et vos préférences d'affichage en mode standard ou compact.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="security" class="landing-section">
+        <div class="landing-container">
+          <div class="security-banner">
+            <div>
+              <div class="section-kicker">Confidentialité & Fiabilité</div>
+              <h2 class="section-heading">Vos projets et données restent strictement privés.</h2>
+              <p class="section-desc">
+                Pensé pour les indépendants, étudiants et professionnels exigeants, MyTasks protège votre espace de travail et garantit la confidentialité de vos objectifs.
+              </p>
+            </div>
+
+            <ul class="security-list">
+              <li class="security-item">
+                <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg>
+                <span>Protection renforcée de vos mots de passe et de vos accès</span>
+              </li>
+              <li class="security-item">
+                <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg>
+                <span>Sessions sécurisées avec déconnexion immédiate</span>
+              </li>
+              <li class="security-item">
+                <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg>
+                <span>Espace personnel isolé : vous seul accédez à vos tâches</span>
+              </li>
+              <li class="security-item">
+                <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg>
+                <span>Sauvegarde fiable de vos tâches, échéances et catégories</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="landing-section">
+        <div class="landing-container">
+          <div class="cta-card">
+            <h2 class="section-heading" style="margin-bottom:0">Prêt à reprendre le contrôle de vos journées ?</h2>
+            <p class="section-desc" style="max-width:520px">
+              Créez votre espace personnel en quelques secondes ou connectez-vous pour retrouver vos tâches en cours.
+            </p>
+            <div class="hero-ctas">
+              <a href="register.html" class="btn btn-primary btn-lg">Créer un compte</a>
+              <a href="login.html" class="btn btn-secondary btn-lg">Se connecter</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="landing-footer">
+      <div class="landing-container landing-footer-inner">
+        <span>MyTasks — Plateforme de gestion des tâches</span>
+        <div class="landing-footer-links">
+          <a href="#preview">Aperçu</a>
+          <a href="#features">Fonctionnalités</a>
+          <a href="login.html">Connexion</a>
+          <a href="register.html">Créer un compte</a>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Authenticated Workspace Shell -->
+  <div id="app-shell" class="app-layout hidden">
+    <div id="sidebar-backdrop" class="sidebar-backdrop" aria-hidden="true"></div>
+
+    <!-- Sidebar -->
+    <aside id="sidebar" class="sidebar" aria-label="Navigation principale">
+      <div class="sidebar-header">
+        <a href="#dashboard" class="brand-link" data-nav="dashboard">
+          <img src="assets/logo.svg" alt="Logo MyTasks" width="30" height="30" />
+          <span>MyTasks</span>
+        </a>
+        <button id="sidebar-close-btn" type="button" class="btn-icon sidebar-close-btn" aria-label="Fermer le menu">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M18 6 6 18" />
+            <path d="m6 6 12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <nav class="sidebar-nav">
+        <div>
+          <div class="nav-section-title">Espace de travail</div>
+          <ul class="nav-list">
+            <li>
+              <button type="button" class="nav-item active" data-view="dashboard">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                  <rect width="7" height="9" x="3" y="3" rx="1" />
+                  <rect width="7" height="5" x="14" y="3" rx="1" />
+                  <rect width="7" height="9" x="14" y="12" rx="1" />
+                  <rect width="7" height="5" x="3" y="16" rx="1" />
+                </svg>
+                <span>Tableau de bord</span>
+              </button>
+            </li>
+            <li>
+              <button type="button" class="nav-item" data-view="tasks">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="m9 11 3 3L22 4" />
+                  <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" />
+                </svg>
+                <span>Mes tâches</span>
+                <span id="sidebar-pending-count" class="nav-badge">0</span>
+              </button>
+            </li>
+            <li>
+              <button type="button" class="nav-item" data-view="calendar">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M8 2v4" />
+                  <path d="M16 2v4" />
+                  <rect width="18" height="18" x="3" y="4" rx="2" />
+                  <path d="M3 10h18" />
+                </svg>
+                <span>Calendrier</span>
+              </button>
+            </li>
+            <li>
+              <button type="button" class="nav-item" data-view="categories">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z" />
+                </svg>
+                <span>Catégories</span>
+              </button>
+            </li>
+          </ul>
+        </div>
+
+        <div>
+          <div class="nav-section-title">Compte</div>
+          <ul class="nav-list">
+            <li>
+              <button type="button" class="nav-item" data-view="settings">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z" />
+                  <circle cx="12" cy="12" r="3" />
+                </svg>
+                <span>Paramètres</span>
+              </button>
+            </li>
+          </ul>
+        </div>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button id="sidebar-logout-btn" type="button" class="nav-item">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+            <polyline points="16 17 21 12 16 7" />
+            <line x1="21" x2="9" y1="12" y2="12" />
+          </svg>
+          <span>Déconnexion</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Wrapper -->
+    <div class="main-wrapper">
+      <!-- Topbar -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <button id="mobile-menu-btn" type="button" class="btn-icon mobile-menu-btn" aria-label="Ouvrir le menu">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <line x1="4" x2="20" y1="12" y2="12" />
+              <line x1="4" x2="20" y1="6" y2="6" />
+              <line x1="4" x2="20" y1="18" y2="18" />
+            </svg>
+          </button>
+
+          <div class="search-box">
+            <svg class="icon icon-sm search-box-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="11" cy="11" r="8" />
+              <path d="m21 21-4.3-4.3" />
+            </svg>
+            <input
+              id="global-search-input"
+              type="search"
+              class="search-input"
+              placeholder="Rechercher une tâche par titre..."
+              aria-label="Rechercher une tâche"
+            />
+          </div>
+        </div>
+
+        <div class="topbar-actions">
+          <button id="topbar-new-task-btn" type="button" class="btn btn-primary btn-sm">
+            <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M5 12h14" />
+              <path d="M12 5v14" />
+            </svg>
+            <span class="btn-label-hide-mobile">Nouvelle tâche</span>
+          </button>
+
+          <!-- Notifications -->
+          <div class="dropdown-wrap">
+            <button id="notifications-btn" type="button" class="btn-icon notification-btn" aria-label="Notifications" aria-expanded="false">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9" />
+                <path d="M10.3 21a1.94 1.94 0 0 0 3.4 0" />
+              </svg>
+              <span id="notification-badge" class="notification-badge hidden">0</span>
+            </button>
+            <div id="notifications-dropdown" class="dropdown-menu notifications-panel hidden" role="region" aria-label="Alertes d'échéance">
+              <div class="dropdown-header" style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+                <div class="dropdown-header-name">Alertes et échéances</div>
+                <button id="enable-browser-notif-btn" type="button" class="btn btn-ghost btn-sm hidden" style="padding:3px 8px;font-size:0.75rem;">Activer bureau</button>
+              </div>
+              <div id="notifications-list" class="mini-list"></div>
+            </div>
+          </div>
+
+          <!-- User Menu -->
+          <div class="dropdown-wrap">
+            <button id="user-menu-btn" type="button" class="user-menu-btn" aria-expanded="false" aria-label="Menu utilisateur">
+              <span id="topbar-user-avatar" class="user-avatar">U</span>
+              <span id="topbar-user-name" class="user-name-label">Utilisateur</span>
+              <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m6 9 6 6 6-6" />
+              </svg>
+            </button>
+            <div id="user-dropdown" class="dropdown-menu hidden" role="menu">
+              <div class="dropdown-header">
+                <div id="dropdown-user-name" class="dropdown-header-name">Utilisateur</div>
+                <div id="dropdown-user-email" class="dropdown-header-email">utilisateur@mytasks.local</div>
+              </div>
+              <button type="button" class="dropdown-item" data-action="go-settings">
+                <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" />
+                  <circle cx="12" cy="7" r="4" />
+                </svg>
+                <span>Profil et paramètres</span>
+              </button>
+              <button type="button" class="dropdown-item danger" data-action="logout">
+                <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+                  <polyline points="16 17 21 12 16 7" />
+                  <line x1="21" x2="9" y1="12" y2="12" />
+                </svg>
+                <span>Déconnexion</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Main Page Content -->
+      <main class="page-content">
+        <!-- View: Dashboard -->
+        <section id="view-dashboard" class="app-view" aria-labelledby="dashboard-heading">
+          <div class="view-header">
+            <div>
+              <h1 id="dashboard-heading" class="view-title">Tableau de bord</h1>
+              <p class="view-subtitle">Vue d'ensemble de votre productivité et de vos priorités.</p>
+            </div>
+            <button type="button" class="btn btn-primary" data-action="new-task">
+              <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M5 12h14" />
+                <path d="M12 5v14" />
+              </svg>
+              <span>Ajouter une tâche</span>
+            </button>
+          </div>
+
+          <div class="stats-grid">
+            <article class="stat-card">
+              <div class="stat-card-top">
+                <span class="stat-label">Total des tâches</span>
+                <span class="stat-icon-wrap">
+                  <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="m9 11 3 3L22 4" />
+                    <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" />
+                  </svg>
+                </span>
+              </div>
+              <div id="stat-total" class="stat-value">0</div>
+            </article>
+
+            <article class="stat-card">
+              <div class="stat-card-top">
+                <span class="stat-label">Tâches terminées</span>
+                <span class="stat-icon-wrap success">
+                  <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M20 6 9 17l-5-5" />
+                  </svg>
+                </span>
+              </div>
+              <div id="stat-completed" class="stat-value">0</div>
+            </article>
+
+            <article class="stat-card">
+              <div class="stat-card-top">
+                <span class="stat-label">Tâches en cours</span>
+                <span class="stat-icon-wrap warning">
+                  <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true">
+                    <circle cx="12" cy="12" r="10" />
+                    <polyline points="12 6 12 12 16 14" />
+                  </svg>
+                </span>
+              </div>
+              <div id="stat-in-progress" class="stat-value">0</div>
+            </article>
+
+            <article class="stat-card">
+              <div class="stat-card-top">
+                <span class="stat-label">Tâches en retard</span>
+                <span class="stat-icon-wrap error">
+                  <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z" />
+                    <line x1="4" x2="4" y1="22" y2="15" />
+                  </svg>
+                </span>
+              </div>
+              <div id="stat-overdue" class="stat-value">0</div>
+            </article>
+          </div>
+
+          <section class="panel" aria-label="Progression globale">
+            <div class="progress-header">
+              <h2 class="panel-title">
+                <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M3 3v18h18" />
+                  <path d="M18 17V9" />
+                  <path d="M13 17V5" />
+                  <path d="M8 17v-3" />
+                </svg>
+                <span>Progression des tâches</span>
+              </h2>
+              <span id="stat-progress-percent" class="progress-percent">0 %</span>
+            </div>
+            <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="stat-progress-bar-wrap">
+              <div id="stat-progress-fill" class="progress-fill"></div>
+            </div>
+          </section>
+
+          <div class="dashboard-columns">
+            <section class="panel">
+              <div class="panel-header">
+                <h2 class="panel-title">
+                  <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z" />
+                    <line x1="4" x2="4" y1="22" y2="15" />
+                  </svg>
+                  <span>Tâches prioritaires</span>
+                </h2>
+                <button type="button" class="btn btn-ghost btn-sm" data-action="go-tasks">Voir tout</button>
+              </div>
+              <div id="dashboard-priority-list" class="mini-list"></div>
+            </section>
+
+            <section class="panel">
+              <div class="panel-header">
+                <h2 class="panel-title">
+                  <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true">
+                    <circle cx="12" cy="12" r="10" />
+                    <polyline points="12 6 12 12 16 14" />
+                  </svg>
+                  <span>Activités récentes</span>
+                </h2>
+                <button type="button" class="btn btn-ghost btn-sm" data-action="go-tasks">Gérer</button>
+              </div>
+              <div id="dashboard-recent-list" class="mini-list"></div>
+            </section>
+          </div>
+        </section>
+
+        <!-- View: Tasks -->
+        <section id="view-tasks" class="app-view hidden" aria-labelledby="tasks-heading">
+          <div class="view-header">
+            <div>
+              <h1 id="tasks-heading" class="view-title">Mes tâches</h1>
+              <p class="view-subtitle">Filtrez, triez et pilotez l'avancement de vos tâches.</p>
+            </div>
+            <button type="button" class="btn btn-primary" data-action="new-task">
+              <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M5 12h14" />
+                <path d="M12 5v14" />
+              </svg>
+              <span>Nouvelle tâche</span>
+            </button>
+          </div>
+
+          <div class="toolbar">
+            <div class="toolbar-group">
+              <span class="toolbar-label">
+                <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true">
+                  <line x1="21" x2="14" y1="4" y2="4" />
+                  <line x1="10" x2="3" y1="4" y2="4" />
+                  <line x1="21" x2="12" y1="12" y2="12" />
+                  <line x1="8" x2="3" y1="12" y2="12" />
+                  <line x1="21" x2="16" y1="20" y2="20" />
+                  <line x1="12" x2="3" y1="20" y2="20" />
+                  <line x1="14" x2="14" y1="2" y2="6" />
+                  <line x1="8" x2="8" y1="10" y2="14" />
+                  <line x1="16" x2="16" y1="18" y2="22" />
+                </svg>
+                <span>Filtres</span>
+              </span>
+
+              <select id="filter-category" class="toolbar-select" aria-label="Filtrer par catégorie">
+                <option value="">Toutes les catégories</option>
+              </select>
+
+              <select id="filter-priority" class="toolbar-select" aria-label="Filtrer par priorité">
+                <option value="">Toutes les priorités</option>
+                <option value="high">Haute</option>
+                <option value="medium">Moyenne</option>
+                <option value="low">Basse</option>
+              </select>
+
+              <select id="filter-status" class="toolbar-select" aria-label="Filtrer par statut">
+                <option value="">Tous les statuts</option>
+                <option value="todo">À faire</option>
+                <option value="in_progress">En cours</option>
+                <option value="done">Terminée</option>
+              </select>
+            </div>
+
+            <div class="toolbar-group">
+              <span class="toolbar-label">
+                <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="m21 16-4 4-4-4" />
+                  <path d="M17 20V4" />
+                  <path d="m3 8 4-4 4 4" />
+                  <path d="M7 4v16" />
+                </svg>
+                <span>Tri</span>
+              </span>
+
+              <select id="sort-tasks" class="toolbar-select" aria-label="Trier les tâches">
+                <option value="created_desc">Création (plus récentes)</option>
+                <option value="created_asc">Création (plus anciennes)</option>
+                <option value="due_asc">Échéance (plus proche)</option>
+                <option value="due_desc">Échéance (plus lointaine)</option>
+              </select>
+            </div>
+          </div>
+
+          <div id="tasks-loading" class="loading-state hidden">
+            <div class="spinner"></div>
+            <span>Chargement des tâches...</span>
+          </div>
+
+          <div id="tasks-empty" class="empty-state hidden">
+            <img src="assets/images/empty-tasks.svg" alt="Illustration aucune tâche" width="140" height="105" />
+            <h2 class="empty-state-title">Aucune tâche trouvée</h2>
+            <p class="empty-state-desc">Créez votre première tâche ou ajustez les filtres de recherche.</p>
+            <button type="button" class="btn btn-primary btn-sm" data-action="new-task">
+              <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M5 12h14" />
+                <path d="M12 5v14" />
+              </svg>
+              <span>Créer une tâche</span>
+            </button>
+          </div>
+
+          <div id="tasks-list" class="task-list"></div>
+        </section>
+
+        <!-- View: Calendar -->
+        <section id="view-calendar" class="app-view hidden" aria-labelledby="calendar-heading">
+          <div class="view-header">
+            <div>
+              <h1 id="calendar-heading" class="view-title">Calendrier</h1>
+              <p class="view-subtitle">Visualisez vos échéances et identifiez rapidement les retards.</p>
+            </div>
+
+            <div class="calendar-controls">
+              <button id="calendar-prev-btn" type="button" class="btn btn-secondary btn-sm" aria-label="Mois précédent">
+                <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="m15 18-6-6 6-6" />
+                </svg>
+              </button>
+              <span id="calendar-month-label" class="calendar-month-label">Décembre 2026</span>
+              <button id="calendar-next-btn" type="button" class="btn btn-secondary btn-sm" aria-label="Mois suivant">
+                <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="m9 18 6-6-6-6" />
+                </svg>
+              </button>
+              <button id="calendar-today-btn" type="button" class="btn btn-ghost btn-sm">Aujourd'hui</button>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="calendar-weekdays">
+              <div class="calendar-weekday">Lun</div>
+              <div class="calendar-weekday">Mar</div>
+              <div class="calendar-weekday">Mer</div>
+              <div class="calendar-weekday">Jeu</div>
+              <div class="calendar-weekday">Ven</div>
+              <div class="calendar-weekday">Sam</div>
+              <div class="calendar-weekday">Dim</div>
+            </div>
+            <div id="calendar-grid" class="calendar-grid"></div>
+          </div>
+        </section>
+
+        <!-- View: Categories -->
+        <section id="view-categories" class="app-view hidden" aria-labelledby="categories-heading">
+          <div class="view-header">
+            <div>
+              <h1 id="categories-heading" class="view-title">Catégories</h1>
+              <p class="view-subtitle">Classez vos tâches avec les catégories par défaut ou personnalisées.</p>
+            </div>
+            <button id="new-category-btn" type="button" class="btn btn-primary">
+              <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M5 12h14" />
+                <path d="M12 5v14" />
+              </svg>
+              <span>Nouvelle catégorie</span>
+            </button>
+          </div>
+
+          <div id="categories-grid" class="categories-grid"></div>
+        </section>
+
+        <!-- View: Settings -->
+        <section id="view-settings" class="app-view hidden" aria-labelledby="settings-heading">
+          <div class="view-header">
+            <div>
+              <h1 id="settings-heading" class="view-title">Paramètres</h1>
+              <p class="view-subtitle">Gérez votre profil utilisateur et vos préférences d'affichage.</p>
+            </div>
+          </div>
+
+          <div class="settings-grid">
+            <section class="panel">
+              <div class="panel-header">
+                <h2 class="panel-title">
+                  <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" />
+                    <circle cx="12" cy="7" r="4" />
+                  </svg>
+                  <span>Profil utilisateur</span>
+                </h2>
+              </div>
+
+              <form id="settings-profile-form" class="auth-form" novalidate>
+                <div class="form-group">
+                  <label for="settings-full-name" class="form-label">Nom complet</label>
+                  <input id="settings-full-name" name="full_name" type="text" class="form-control" required minlength="2" maxlength="100" />
+                </div>
+
+                <div class="form-group">
+                  <label for="settings-email" class="form-label">Adresse e-mail</label>
+                  <input id="settings-email" name="email" type="email" class="form-control" required />
+                </div>
+
+                <div>
+                  <button id="settings-save-btn" type="submit" class="btn btn-primary">Enregistrer les modifications</button>
+                </div>
+              </form>
+            </section>
+
+            <section class="panel">
+              <div class="panel-header">
+                <h2 class="panel-title">
+                  <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z" />
+                    <circle cx="12" cy="12" r="3" />
+                  </svg>
+                  <span>Préférences et session</span>
+                </h2>
+              </div>
+
+              <div>
+                <div class="toggle-row">
+                  <div>
+                    <div class="toggle-title">Mode compact</div>
+                    <div class="toggle-desc">Réduit l'espacement vertical des listes de tâches.</div>
+                  </div>
+                  <label class="switch">
+                    <input id="pref-compact-mode" type="checkbox" />
+                    <span class="switch-slider"></span>
+                  </label>
+                </div>
+
+                <div class="toggle-row">
+                  <div>
+                    <div class="toggle-title">Afficher les tâches terminées en priorité</div>
+                    <div class="toggle-desc">Inclut les tâches achevées dans les activités récentes.</div>
+                  </div>
+                  <label class="switch">
+                    <input id="pref-show-completed" type="checkbox" checked />
+                    <span class="switch-slider"></span>
+                  </label>
+                </div>
+
+                <div class="toggle-row">
+                  <div>
+                    <div class="toggle-title">Notifications de retard</div>
+                    <div id="pref-overdue-status" class="toggle-desc">Alerte dans l'application et sur votre appareil lorsqu'une tâche est en retard.</div>
+                  </div>
+                  <label class="switch">
+                    <input id="pref-overdue-notifications" type="checkbox" checked />
+                    <span class="switch-slider"></span>
+                  </label>
+                </div>
+
+                <div class="toggle-row">
+                  <div>
+                    <div class="toggle-title">Session active</div>
+                    <div class="toggle-desc">Déconnectez-vous en toute sécurité sur cet appareil.</div>
+                  </div>
+                  <button id="settings-logout-btn" type="button" class="btn btn-danger btn-sm">
+                    <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+                      <polyline points="16 17 21 12 16 7" />
+                      <line x1="21" x2="9" y1="12" y2="12" />
+                    </svg>
+                    <span>Déconnexion</span>
+                  </button>
+                </div>
+              </div>
+            </section>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Modal: Create / Edit Task -->
+  <div id="task-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="task-modal-title">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h2 id="task-modal-title" class="modal-title">Nouvelle tâche</h2>
+        <button type="button" class="btn-icon" data-close-modal="task-modal" aria-label="Fermer">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M18 6 6 18" />
+            <path d="m6 6 12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <form id="task-form" novalidate>
+        <div class="modal-body">
+          <input id="task-id-input" type="hidden" />
+
+          <div class="form-group">
+            <label for="task-title-input" class="form-label">Titre</label>
+            <input id="task-title-input" name="title" type="text" class="form-control" placeholder="Ex : Envoyer le devis au client" maxlength="200" required />
+            <span class="field-error" data-task-error="title"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="task-desc-input" class="form-label">Description</label>
+            <textarea id="task-desc-input" name="description" class="form-control" placeholder="Détails, contexte ou sous-étapes..."></textarea>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="task-due-input" class="form-label">Date limite</label>
+              <input id="task-due-input" name="due_date" type="date" class="form-control" />
+            </div>
+
+            <div class="form-group">
+              <label for="task-priority-input" class="form-label">Priorité</label>
+              <select id="task-priority-input" name="priority" class="form-control">
+                <option value="low">Basse</option>
+                <option value="medium" selected>Moyenne</option>
+                <option value="high">Haute</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="task-category-input" class="form-label">Catégorie</label>
+              <select id="task-category-input" name="category_id" class="form-control">
+                <option value="">Aucune catégorie</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="task-status-input" class="form-label">Statut</label>
+              <select id="task-status-input" name="status" class="form-control">
+                <option value="todo">À faire</option>
+                <option value="in_progress">En cours</option>
+                <option value="done">Terminée</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-close-modal="task-modal">Annuler</button>
+          <button id="task-submit-btn" type="submit" class="btn btn-primary">Enregistrer</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Create / Edit Category -->
+  <div id="category-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="category-modal-title">
+    <div class="modal-dialog modal-sm">
+      <div class="modal-header">
+        <h2 id="category-modal-title" class="modal-title">Nouvelle catégorie</h2>
+        <button type="button" class="btn-icon" data-close-modal="category-modal" aria-label="Fermer">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M18 6 6 18" />
+            <path d="m6 6 12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <form id="category-form" novalidate>
+        <div class="modal-body">
+          <input id="category-id-input" type="hidden" />
+
+          <div class="form-group">
+            <label for="category-name-input" class="form-label">Nom de la catégorie</label>
+            <input id="category-name-input" name="name" type="text" class="form-control" placeholder="Ex : Clients" maxlength="60" required />
+            <span class="field-error" data-category-error="name"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="category-color-input" class="form-label">Couleur d'identification</label>
+            <div class="color-picker-row">
+              <input id="category-color-input" name="color" type="color" class="color-input" value="#6366F1" />
+              <span id="category-color-hex" class="form-label">#6366F1</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-close-modal="category-modal">Annuler</button>
+          <button id="category-submit-btn" type="submit" class="btn btn-primary">Enregistrer</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Confirm Delete -->
+  <div id="confirm-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="confirm-modal-title">
+    <div class="modal-dialog modal-sm">
+      <div class="modal-header">
+        <h2 id="confirm-modal-title" class="modal-title">Confirmer la suppression</h2>
+        <button type="button" class="btn-icon" data-close-modal="confirm-modal" aria-label="Fermer">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M18 6 6 18" />
+            <path d="m6 6 12 12" />
+          </svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <p id="confirm-modal-message" class="view-subtitle">Cette action est irréversible.</p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-close-modal="confirm-modal">Annuler</button>
+        <button id="confirm-delete-btn" type="button" class="btn btn-danger">Supprimer</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <script src="js/utils.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/tasks.js"></script>
+  <script src="js/dashboard.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

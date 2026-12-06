@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 36 36" fill="none" role="img" aria-label="Logo MyTasks">
+  <defs>
+    <linearGradient id="mytasks-logo-grad" x1="4" y1="4" x2="32" y2="32" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#6366F1" />
+      <stop offset="100%" stop-color="#818CF8" />
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="32" height="32" rx="9" fill="url(#mytasks-logo-grad)" />
+  <rect x="2.75" y="2.75" width="30.5" height="30.5" rx="8.25" stroke="#F8FAFC" stroke-opacity="0.18" stroke-width="1.5" />
+  <path d="M11.5 18.5L15.8 22.8L24.8 13.5" stroke="#F8FAFC" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+</svg>
