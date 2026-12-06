@@ -1,6 +1,6 @@
-# MyTasks
+# Taskify
 
-**MyTasks** est une application web complète et professionnelle de gestion et d'organisation des tâches, dotée d'une interface sombre minimaliste inspirée des outils SaaS modernes (Linear, Notion, Todoist) et d'une API REST sécurisée sous **FastAPI**.
+**Taskify** est une application web complète et professionnelle de gestion et d'organisation des tâches, dotée d'une interface sombre minimaliste inspirée des outils SaaS modernes (Linear, Notion, Todoist) et d'une API REST sécurisée sous **FastAPI**.
 
 ---
 
