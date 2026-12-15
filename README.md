@@ -38,7 +38,7 @@ Taskify/
 │   ├── assets/
 │   │   ├── icons/              # 24 icônes SVG Lucide (stroke 1.8-2px, sans emoji)
 │   │   ├── images/             # Illustrations SVG
-│   │   └── logo.svg            # Logo vectoriel MyTasks
+│   │   └── logo.svg            # Logo vectoriel Taskify
 │   ├── css/
 │   │   ├── style.css           # Variables de thème, composants de base, modales, toasts
 │   │   ├── auth.css            # Styles des pages d'authentification
@@ -96,8 +96,8 @@ Taskify/
 ### 1. Cloner le dépôt
 
 ```bash
-git clone https://github.com/votre-compte/MyTasks.git
-cd MyTasks/backend
+git clone https://github.com/bombirigael1-lang/Taskify.git
+cd Taskify/backend
 ```
 
 ### 2. Créer et activer l'environnement virtuel

@@ -1,4 +1,4 @@
-# Documentation de l'API REST — MyTasks
+# Documentation de l'API REST — Taskify
 
 Toutes les routes métier sont exposées sous le préfixe `/api/v1`.
 La documentation interactive OpenAPI est disponible sur `/docs` et `/redoc` lorsque le serveur est actif.

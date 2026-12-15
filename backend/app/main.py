@@ -1,4 +1,4 @@
-"""Point d'entrée de l'application FastAPI MyTasks."""
+"""Point d'entrée de l'application FastAPI Taskify."""
 
 from contextlib import asynccontextmanager
 import logging
@@ -28,7 +28,7 @@ async def lifespan(_app: FastAPI):
 app = FastAPI(
     title=settings.app_name,
     version=settings.app_version,
-    description="API REST sécurisée pour la gestion professionnelle des tâches MyTasks.",
+    description="API REST sécurisée pour la gestion professionnelle des tâches Taskify.",
     lifespan=lifespan,
 )
 

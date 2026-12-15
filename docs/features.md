@@ -1,4 +1,4 @@
-# Fonctionnalités de MyTasks
+# Fonctionnalités de Taskify
 
 ## 1. Authentification et gestion des sessions
 

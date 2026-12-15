@@ -1,6 +1,6 @@
-# Guide d'installation — MyTasks
+# Guide d'installation — Taskify
 
-Ce guide détaille l'installation, la configuration et l'exécution locale de **MyTasks** sous Linux et Windows.
+Ce guide détaille l'installation, la configuration et l'exécution locale de **Taskify** sous Linux et Windows.
 
 ## 1. Prérequis
 
@@ -12,8 +12,8 @@ Ce guide détaille l'installation, la configuration et l'exécution locale de **
 ## 2. Récupération du projet
 
 ```bash
-git clone https://github.com/votre-compte/MyTasks.git
-cd MyTasks
+git clone https://github.com/bombirigael1-lang/Taskify.git
+cd Taskify
 ```
 
 ## 3. Configuration de l'environnement backend
@@ -68,7 +68,7 @@ python3 -c "import secrets; print(secrets.token_hex(32))"
 Éditez ensuite `backend/.env` :
 
 ```env
-APP_NAME=MyTasks
+APP_NAME=Taskify
 ENVIRONMENT=development
 DEBUG=false
 SECRET_KEY=<collez-la-cle-generee-de-64-caracteres>

@@ -1,4 +1,4 @@
-"""Configuration centralisée de l'application MyTasks."""
+"""Configuration centralisée de l'application Taskify."""
 
 from functools import lru_cache
 import secrets
@@ -20,7 +20,7 @@ class Settings(BaseSettings):
         extra="ignore",
     )
 
-    app_name: str = "MyTasks"
+    app_name: str = "Taskify"
     app_version: str = "1.0.0"
     api_v1_prefix: str = "/api/v1"
     environment: str = Field(default="development")

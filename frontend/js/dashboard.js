@@ -31,7 +31,7 @@
         ? `Tâche en retard : ${overdueTasks[0].title} (échéance le ${formatDate(overdueTasks[0].due_date)})`
         : `${count} tâches ont dépassé leur échéance, dont « ${overdueTasks[0].title} ».`;
 
-    const notif = new global.Notification("MyTasks — Rappel d'échéance", {
+    const notif = new global.Notification("Taskify — Rappel d'échéance", {
       body,
       icon: "assets/logo.svg",
       tag: "mytasks-overdue-alert",
