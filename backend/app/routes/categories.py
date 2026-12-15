@@ -47,4 +47,12 @@ def put_category(
     return update_category(db, current_user.id, category_id, payload)
 
 
-
+@router.delete("/{category_id}", status_code=status.HTTP_204_NO_CONTENT)
+def delete_category_route(
+    category_id: int,
+    current_user: User = Depends(get_current_user),
+    db: Session = Depends(get_db),
+) -> Response:
+    """Supprime une catégorie appartenant à l'utilisateur."""
+    delete_category(db, current_user.id, category_id)
+    return Response(status_code=status.HTTP_204_NO_CONTENT)
