@@ -197,7 +197,7 @@ Les tests utilisent une base SQLite en mémoire isolée par test et couvrent l'a
 
 ---
 
-## Captures d'écran
+## Captures d'écran 
 
 Les captures d'écran de l'interface sombre sont disponibles dans `docs/screenshots/` :
 
